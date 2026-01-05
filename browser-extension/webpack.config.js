@@ -10,7 +10,7 @@ module.exports = {
         content: './src/content/content.ts',
         background: './src/background/background.ts',
         welcome: './src/welcome/welcome.ts',
-        'auth-callback': './src/auth/auth-callback-index.tsx'
+        'auth-callback': './src/auth/auth-callback.js'
     },
     output: {
         path: path.resolve(__dirname, 'dist'),

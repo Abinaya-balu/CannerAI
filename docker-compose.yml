@@ -16,6 +16,9 @@ services:
     volumes:
       - ./backend:/app
       - /app/__pycache__
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
     networks:
       - network
     restart: unless-stopped

@@ -35,7 +35,40 @@ export async function getAuthState(): Promise<AuthState> {
 }
 
 /**
+ * Verify JWT token with backend
+ */
+export async function verifyToken(): Promise<boolean> {
+  const { app_jwt_token } = await getAuthState();
+  
+  if (!app_jwt_token) {
+    return false;
+  }
+  
+  try {
+    const response = await fetch(`${BACKEND_URL}/api/responses`, {
+      method: 'HEAD',
+      headers: {
+        'Authorization': `Bearer ${app_jwt_token}`
+      }
+    });
+    
+    // If 401, token is invalid/expired
+    if (response.status === 401) {
+      await clearAuth();
+      return false;
+    }
+    
+    return response.ok;
+  } catch (error) {
+    console.error('Token verification failed:', error);
+    return false;
+  }
+}
+
+/**
  * Check if the user is authenticated
+ * NOTE: Only checks if token exists, doesn't verify with backend
+ * Use verifyToken() for actual verification
  */
 export async function isAuthenticated(): Promise<boolean> {
   const { app_jwt_token } = await getAuthState();
